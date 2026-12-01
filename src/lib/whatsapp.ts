@@ -17,15 +17,13 @@ export type LineaMensaje = { nombre: string; precio: number; cantidad: number };
 
 /**
  * Mensaje del pedido. La mesa va de primeras y en negrita para que el personal la vea de una.
- * El código (#K7Q2) sirve para encontrar el pedido en la hoja de cálculo.
+ * El código del pedido NO va en el mensaje (al cliente no le sirve): solo queda en la hoja de cálculo.
  */
 export function mensajePedido({
-  codigo,
   mesa,
   lineas,
   nota,
 }: {
-  codigo: string;
   mesa: number;
   lineas: LineaMensaje[];
   nota: string;
@@ -33,7 +31,7 @@ export function mensajePedido({
   const total = lineas.reduce((s, l) => s + l.precio * l.cantidad, 0);
   const partes = [
     negocio.whatsapp.saludo,
-    `*MESA ${mesa}* · Pedido #${codigo}`,
+    `*MESA ${mesa}*`,
     "",
     ...lineas.map((l) => `• ${l.cantidad} × ${l.nombre} — ${precioCOP(l.precio * l.cantidad)}`),
     "",

@@ -55,7 +55,6 @@ export function Pedido({ mesaDelQR }: { mesaDelQR: number | null }) {
     const codigo = nuevoCodigo();
     const enlace = enlaceWhatsApp(
       mensajePedido({
-        codigo,
         mesa,
         lineas: lineas.map((l) => ({ nombre: l.nombre, precio: l.precio, cantidad: l.cantidad })),
         nota,
@@ -161,8 +160,7 @@ export function Pedido({ mesaDelQR }: { mesaDelQR: number | null }) {
                 <IconoCheck className="size-8" />
               </span>
               <p className="mt-4 text-lg leading-snug">
-                Se abrió WhatsApp con tu pedido <strong className="text-cian">#{enviado.codigo}</strong> para la{" "}
-                <strong className="text-cian">Mesa {enviado.mesa}</strong>.
+                Se abrió WhatsApp con tu pedido para la <strong className="text-cian">Mesa {enviado.mesa}</strong>.
               </p>
               <p className="mt-2 text-suave">Solo falta tocar «Enviar» en WhatsApp y te lo llevamos a la mesa.</p>
 
