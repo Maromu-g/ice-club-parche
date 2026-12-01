@@ -68,7 +68,7 @@ También puedes probar desde el editor: elige la función **`probar`** y toca **
 
 | Pestaña | Qué tiene |
 |---|---|
-| **Pedidos** | Una fila por pedido: fecha, hora, código (#K7Q2, el mismo del WhatsApp), mesa, productos, total, **Estado** y nota. |
+| **Pedidos** | Una fila por pedido: fecha, hora, código interno (K7Q2; el cliente no lo ve, para encontrar el pedido use mesa + hora), mesa, productos, total, **Estado** y nota. |
 | **Detalle** | Una fila por producto, para saber qué se vende más. Se llena sola. |
 | **Resumen** | Pedidos de hoy, lo cobrado hoy, lo que falta por cobrar, lo más pedido y las ventas por mesa. |
 
@@ -82,6 +82,9 @@ También puedes probar desde el editor: elige la función **`probar`** y toca **
 
 ## Si algo cambia
 
+- **Quiero el diseño nuevo en una hoja que ya tenía creada:** pega el `Codigo.gs` actualizado, elige la función
+  **`aplicarDiseno`** y toca **Ejecutar**. Cambia solo el aspecto (colores, tarjetas, gráficas, filtros) y rehace el
+  Resumen; **no borra ningún pedido**. No hace falta publicar de nuevo. Se puede ejecutar las veces que quieras.
 - **Cambié el código del script:** **Implementar → Administrar implementaciones → ✏️ (editar) → Versión: Nueva
   versión → Implementar**. La URL sigue siendo la misma.
 - **La clave se compartió por error:** ejecuta la función **`cambiarClave`** y pon la nueva en `SHEETS_SECRETO`.
