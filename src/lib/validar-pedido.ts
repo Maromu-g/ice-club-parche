@@ -24,7 +24,7 @@ export type PedidoHoja = {
   codigo: string;
   mesa: number;
   lineas: LineaHoja[];
-  /** "2 × Ojo del Diablo (16 oz); 1 × Coronita (unidad)" (columna "Productos" de la hoja). */
+  /** Un producto por línea (columna "Productos" de la hoja): "2 × Ojo del Diablo (16 oz)" y debajo "1 × Coronita (unidad)". */
   resumen: string;
   unidades: number;
   total: number;
@@ -99,7 +99,7 @@ export function validarPedido(cuerpo: unknown): Resultado {
       codigo,
       mesa,
       lineas: lineasHoja,
-      resumen: partes.join("; "),
+      resumen: partes.join("\n"),
       unidades: lineasHoja.reduce((s, l) => s + l.cantidad, 0),
       total: lineasHoja.reduce((s, l) => s + l.subtotal, 0),
       nota: limpiarTexto(nota, MAX_NOTA),
